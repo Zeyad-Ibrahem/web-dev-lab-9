@@ -33,7 +33,7 @@ export function coursesRouter(CourseModel) {
       for (const field of ['title', 'description', 'instructorName', 'price', 'category']) {
         if (!Object.hasOwn(data, field)) return res.status(400).json({ error: `${field} is required for a full update` });
       }
-      const course = await CourseModel.findByIdAndUpdate(req.params.id, data, { new: true, runValidators: true, overwrite: true });
+      const course = await CourseModel.findByIdAndUpdate(req.params.id, data, { new: true, runValidators: true });
       if (!course) return res.status(404).json({ error: 'Course not found' });
       res.json(course);
     } catch (error) { next(error); }

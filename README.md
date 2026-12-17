@@ -16,7 +16,7 @@ Express and Mongoose backend for courses. Routes are separated with Express Rout
 | GET | `/api/courses` | List courses; optional `?category=` filter |
 | POST | `/api/courses` | Create a course |
 | GET | `/api/courses/:id` | Get one course |
-| PUT / PATCH | `/api/courses/:id` | Replace or update a course |
+| PUT / PATCH | `/api/courses/:id` | Update a course (PUT requires all core fields) |
 | DELETE | `/api/courses/:id` | Delete a course |
 
 Course fields: `title`, `description`, `instructorName`, `price`, `category`, and `enrolledStudents` (default `0`).
